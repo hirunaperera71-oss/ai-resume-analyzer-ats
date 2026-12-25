@@ -34,9 +34,9 @@ def generate(prompt: str, schema=None):
     try:
         response = client().models.generate_content(model=GEMINI_MODEL, contents=prompt, config=config)
         result = response.parsed if schema else response.text
-        print("PARSED RESULT:", result)
+         
     except Exception as e:
-        print("GEMINI ERROR:", repr(e))
+         
         raise HTTPException(502, f"Gemini error: {e}")
     if not result:
         raise HTTPException(502, "The AI returned no usable answer. Please try again.")
